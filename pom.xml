@@ -32,6 +32,19 @@
             <artifactId>logback-classic</artifactId>
             <version>1.5.16</version>
         </dependency>
+
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-core</artifactId>
+            <version>1.16.7</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+            <version>1.16.7</version>
+        </dependency>
+
     </dependencies>
 
     <build>

@@ -4,14 +4,13 @@ package university.service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import university.model.Enrollment;
+import university.monitoring.EnrollmentMetrics;
 import university.repository.Repository;
 
 public class EnrollmentService {
 
     private static final Logger logger =
             LoggerFactory.getLogger(EnrollmentService.class);
-
-    // private int BAD_variable_name = 10;
 
     private final Repository repository;
 
@@ -21,7 +20,11 @@ public class EnrollmentService {
 
     public void enroll(Enrollment enrollment) {
 
+        EnrollmentMetrics.recordAttempt();
+
         if (enrollment == null) {
+            EnrollmentMetrics.recordError();
+
             logger.error("Enrollment failed: enrollment is null");
 
             throw new IllegalArgumentException(
@@ -41,6 +44,9 @@ public class EnrollmentService {
 
             if (sameStudent && sameCourse) {
 
+                EnrollmentMetrics.recordError();
+                EnrollmentMetrics.recordDuplicate();
+
                 logger.warn(
                         "Student {} is already enrolled in course {}",
                         enrollment.getStudent().getId(),
@@ -53,7 +59,15 @@ public class EnrollmentService {
             }
         }
 
-        repository.save(enrollment);
+        try {
+            repository.save(enrollment);
+        } catch (RuntimeException e) {
+            EnrollmentMetrics.recordError();
+            logger.error("Enrollment could not be saved", e);
+            throw e;
+        }
+
+        EnrollmentMetrics.recordSuccess();
 
         logger.info(
                 "Student {} successfully enrolled in course {}",
