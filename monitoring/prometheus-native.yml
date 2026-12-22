@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: university
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - 127.0.0.1:9091

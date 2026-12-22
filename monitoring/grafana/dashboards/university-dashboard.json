@@ -1,0 +1,98 @@
+{
+  "title": "University Enrollment",
+  "uid": "university-enrollment",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Общее количество операций",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "university_operations_total",
+          "legendFormat": "operations"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Успешные операции",
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 0 },
+      "targets": [
+        {
+          "expr": "university_operations_success_total",
+          "legendFormat": "success"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Неуспешные операции",
+      "gridPos": { "h": 6, "w": 8, "x": 16, "y": 0 },
+      "targets": [
+        {
+          "expr": "university_operations_failure_total",
+          "legendFormat": "failure"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Количество ошибок",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 6 },
+      "targets": [
+        {
+          "expr": "university_errors_total",
+          "legendFormat": "errors"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "bargauge",
+      "title": "Причины отказов",
+      "gridPos": { "h": 8, "w": 16, "x": 8, "y": 6 },
+      "targets": [
+        {
+          "expr": "university_group_overflow_total",
+          "legendFormat": "Переполнение группы"
+        },
+        {
+          "expr": "university_enrollments_duplicate_total",
+          "legendFormat": "Повторная запись"
+        },
+        {
+          "expr": "university_discipline_limit_total",
+          "legendFormat": "Лимит дисциплин"
+        },
+        {
+          "expr": "university_config_errors_total",
+          "legendFormat": "Ошибки конфигурации"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "piechart",
+      "title": "Соотношение успешных и неуспешных операций",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 14 },
+      "targets": [
+        {
+          "expr": "university_operations_success_total",
+          "legendFormat": "Успешные"
+        },
+        {
+          "expr": "university_operations_failure_total",
+          "legendFormat": "Неуспешные"
+        }
+      ]
+    }
+  ]
+}
