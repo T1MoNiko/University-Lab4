@@ -19,6 +19,7 @@ public class EnrollmentServiceTest {
 
     @Test
     void studentCanEnrollInCourse() {
+        // org.junit.jupiter.api.Assertions.fail("Intentional test failure");
         Repository repository = new InMemoryCourseRepository();
         EnrollmentService service = createService(repository);
 
